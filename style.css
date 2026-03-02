@@ -1,0 +1,316 @@
+/* =======================
+   Theme + Base Styles
+   ======================= */
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-alt: #f8fbff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --primary: #1d4ed8;
+  --primary-hover: #1e40af;
+  --success-bg: #dcfce7;
+  --success-text: #166534;
+  --warning-bg: #fef3c7;
+  --warning-text: #92400e;
+  --danger-bg: #fee2e2;
+  --danger-text: #b91c1c;
+  --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, #f9fbff 0%, var(--bg) 100%);
+}
+
+/* =======================
+   Layout Shell
+   ======================= */
+.app-shell {
+  width: min(960px, 92%);
+  margin: 2rem auto;
+  display: grid;
+  gap: 1rem;
+}
+
+.app-header {
+  text-align: center;
+}
+
+.app-header h1 {
+  margin: 0.2rem 0;
+  font-size: clamp(1.7rem, 2.4vw, 2.3rem);
+}
+
+.app-header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 1rem;
+}
+
+/* =======================
+   Form / Inputs
+   ======================= */
+.input-panel h2 {
+  margin: 0 0 0.9rem;
+  font-size: 1.1rem;
+}
+
+.task-form {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: 1fr 220px auto;
+  align-items: end;
+}
+
+.field-group {
+  display: grid;
+  gap: 0.35rem;
+}
+
+label {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+input[type="text"],
+input[type="date"] {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  background: #fff;
+}
+
+input:focus {
+  outline: 2px solid rgba(29, 78, 216, 0.2);
+  border-color: var(--primary);
+}
+
+.form-error {
+  margin: 0.75rem 0 0;
+  min-height: 1.2rem;
+  color: var(--danger-text);
+  font-size: 0.9rem;
+}
+
+/* =======================
+   Buttons
+   ======================= */
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 0.65rem 0.95rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-filter {
+  background: #e9efff;
+  color: #3730a3;
+}
+
+.btn-filter.active {
+  background: #cdd9ff;
+  font-weight: 600;
+}
+
+.btn-clear {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.btn-complete {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.btn-delete {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+/* =======================
+   Controls + Progress
+   ======================= */
+.controls-panel {
+  display: flex;
+  gap: 0.7rem;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filter-panel {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.progress-panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.metric-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-alt);
+  padding: 0.8rem;
+}
+
+.metric-label {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.metric-value {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+/* =======================
+   Task List + Cards
+   ======================= */
+.task-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.task-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.task-content h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+}
+
+.deadline {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.status {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-completed {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.status-pending {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.task-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Distinct style for completed tasks */
+.task-card.completed {
+  background: #fafafa;
+  opacity: 0.9;
+}
+
+.task-card.completed .task-title {
+  text-decoration: line-through;
+  color: #4b5563;
+}
+
+.empty-state {
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  padding: 1.4rem;
+  text-align: center;
+  color: var(--muted);
+  background: #f8fafc;
+}
+
+.empty-state h3 {
+  margin: 0 0 0.45rem;
+  color: #334155;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =======================
+   Responsive Rules
+   ======================= */
+@media (max-width: 850px) {
+  .task-form {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .task-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .task-actions {
+    width: 100%;
+  }
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Task Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Main application container -->
+  <main class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <h1>Student Task Manager</h1>
+      <p>Track tasks, deadlines, and progress in one place.</p>
+    </header>
+
+    <!-- Task creation section -->
+    <section class="panel input-panel" aria-label="Task input section">
+      <h2>Create Task</h2>
+      <form id="task-form" class="task-form" action="#" method="post" novalidate>
+        <div class="field-group">
+          <label for="task-title">Task Title</label>
+          <input
+            id="task-title"
+            type="text"
+            placeholder="e.g., Finish software design report"
+            maxlength="120"
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="task-deadline">Deadline</label>
+          <input id="task-deadline" type="date" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Add Task</button>
+      </form>
+      <p id="form-error" class="form-error" aria-live="polite"></p>
+    </section>
+
+    <!-- Task controls: filtering + reset -->
+    <section class="panel controls-panel" aria-label="Task controls">
+      <nav class="filter-panel" aria-label="Task filters">
+        <button type="button" class="btn btn-filter active" data-filter="all">All</button>
+        <button type="button" class="btn btn-filter" data-filter="completed">Completed</button>
+        <button type="button" class="btn btn-filter" data-filter="pending">Pending</button>
+      </nav>
+      <button type="button" id="clear-all-btn" class="btn btn-clear">Clear All Tasks</button>
+    </section>
+
+    <!-- Progress tracking -->
+    <section class="panel progress-panel" aria-label="Task progress">
+      <div class="metric-card">
+        <p class="metric-label">Total Tasks</p>
+        <p id="total-tasks" class="metric-value">0</p>
+      </div>
+      <div class="metric-card">
+        <p class="metric-label">Completed</p>
+        <p id="completed-tasks" class="metric-value">0</p>
+      </div>
+      <div class="metric-card">
+        <p class="metric-label">Completion Rate</p>
+        <p id="completion-rate" class="metric-value">0%</p>
+      </div>
+    </section>
+
+    <!-- Task list (rendered dynamically by JavaScript) -->
+    <section id="task-list" class="task-list" aria-label="Task list">
+      <article id="empty-state" class="empty-state">
+        <h3>No tasks yet</h3>
+        <p>Add your first task to get started.</p>
+      </article>
+    </section>
+  </main>
+
+  <!-- Task card template -->
+  <template id="task-card-template">
+    <article class="task-card">
+      <div class="task-content">
+        <h3 class="task-title"></h3>
+        <p class="deadline"></p>
+        <span class="status"></span>
+      </div>
+      <div class="task-actions">
+        <button type="button" class="btn btn-complete">Complete</button>
+        <button type="button" class="btn btn-delete">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
